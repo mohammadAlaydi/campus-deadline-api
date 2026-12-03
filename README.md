@@ -69,3 +69,31 @@ compose uses its own volume so it has a separate list of deadlines
 set `HOST_PORT` before starting compose if u want a different port
 
 u can also use `make build` `make run` and `make stop` if u have make installed
+
+production url
+--------------
+
+http://72.61.85.187:3010/  
+health check: http://72.61.85.187:3010/health
+
+this is a public demo without login so anyone can read or change the deadlines. dont put private information in it
+
+deploy on an ubuntu vps
+-----------------------
+
+install git and docker if they are not installed. follow the official docker installation guide for ubuntu: https://docs.docker.com/engine/install/ubuntu/
+
+```sh
+sudo apt update
+sudo apt install -y git
+git --version
+docker --version
+git clone https://github.com/mohammadAlaydi/campus-deadline-api.git
+cd campus-deadline-api
+docker build -t campus-deadline-api:assignment3 .
+docker run -d --name campus-deadline-assignment3 --restart unless-stopped -p 3010:3000 -v campus-deadline-assignment3-data:/app/data campus-deadline-api:assignment3
+docker ps --filter name=campus-deadline-assignment3
+curl http://localhost:3010/health
+```
+
+open port 3010 in the server firewall if needed and visit the vps ip on port 3010. pick another host port if 3010 is already in use. the named volume keeps the deadlines when the container is replaced
