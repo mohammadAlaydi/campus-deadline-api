@@ -39,4 +39,4 @@ open port 3010 if needed or pick another port if its already in use
 
 http://72.61.85.187:3010/
 
-this is a public demo so anyone can read or change the deadlines
+this is the public url
